@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  // Relative asset URLs keep the GitHub Pages demo working under /accessible-campus-navigator/.
+  base: "./",
   server: {
     port: 5174,
     proxy: {
