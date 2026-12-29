@@ -1,0 +1,65 @@
+{
+  "campus": {
+    "id": "mingalar-practice",
+    "name": "Mingalar Practice Campus",
+    "summary": "A fictional campus used only for this practice build. Paths, lifts, and ramps are invented so routing can be demonstrated offline."
+  },
+  "nodes": [
+    { "id": "main-gate", "name": "Main Gate", "kind": "entrance", "x": 12, "y": 78, "features": ["tactile paving", "step-free"] },
+    { "id": "admin", "name": "Admin Building", "kind": "building", "x": 28, "y": 62, "features": ["ramp", "accessible toilet"] },
+    { "id": "library", "name": "Library", "kind": "building", "x": 48, "y": 48, "features": ["lift", "accessible toilet", "quiet room"] },
+    { "id": "science", "name": "Science Block", "kind": "building", "x": 72, "y": 36, "features": ["lift", "ramp"] },
+    { "id": "union", "name": "Student Union", "kind": "building", "x": 40, "y": 28, "features": ["ramp", "hearing loop"] },
+    { "id": "hostel", "name": "Hostel A", "kind": "building", "x": 18, "y": 30, "features": ["ramp"] },
+    { "id": "sports", "name": "Sports Hall", "kind": "building", "x": 78, "y": 70, "features": ["accessible changing"] },
+    { "id": "clinic", "name": "Campus Clinic", "kind": "building", "x": 58, "y": 74, "features": ["step-free", "accessible toilet"] },
+    { "id": "cafeteria", "name": "Cafeteria", "kind": "building", "x": 62, "y": 56, "features": ["ramp"] },
+    { "id": "lecture", "name": "Lecture Theatre", "kind": "building", "x": 84, "y": 50, "features": ["lift"] },
+    { "id": "ramp-plaza", "name": "Ramp Plaza", "kind": "waypoint", "x": 38, "y": 54, "features": ["ramp", "tactile paving"] },
+    { "id": "garden-path", "name": "Garden Path", "kind": "waypoint", "x": 30, "y": 42, "features": ["step-free", "well lit"] }
+  ],
+  "edges": [
+    { "id": "e-gate-admin", "from": "main-gate", "to": "admin", "metres": 80, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Paved approach from the main gate" },
+    { "id": "e-admin-plaza", "from": "admin", "to": "ramp-plaza", "metres": 55, "stairs": false, "slope": "gentle", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Ramp plaza beside Admin" },
+    { "id": "e-admin-library-stairs", "from": "admin", "to": "library", "metres": 45, "stairs": true, "slope": "steep", "surface": "paved", "ramp": false, "lift": false, "lit": true, "tactile": false, "label": "Short stair flight to the Library terrace" },
+    { "id": "e-plaza-library", "from": "ramp-plaza", "to": "library", "metres": 70, "stairs": false, "slope": "gentle", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Long ramp from the plaza to the Library door" },
+    { "id": "e-library-science-stairs", "from": "library", "to": "science", "metres": 60, "stairs": true, "slope": "steep", "surface": "paved", "ramp": false, "lift": false, "lit": true, "tactile": false, "label": "Covered stairs between Library and Science" },
+    { "id": "e-library-science-lift", "from": "library", "to": "science", "metres": 95, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": true, "lit": true, "tactile": true, "label": "Step-free corridor using the Library lift and Science ramp" },
+    { "id": "e-library-cafeteria", "from": "library", "to": "cafeteria", "metres": 50, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Level path to the Cafeteria" },
+    { "id": "e-cafeteria-science", "from": "cafeteria", "to": "science", "metres": 48, "stairs": false, "slope": "gentle", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": false, "label": "Ramp up to Science Block" },
+    { "id": "e-science-lecture", "from": "science", "to": "lecture", "metres": 42, "stairs": false, "slope": "flat", "surface": "paved", "ramp": false, "lift": true, "lit": true, "tactile": true, "label": "Science lift lobby to Lecture Theatre" },
+    { "id": "e-cafeteria-clinic", "from": "cafeteria", "to": "clinic", "metres": 58, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Clinic path past the Cafeteria" },
+    { "id": "e-clinic-sports", "from": "clinic", "to": "sports", "metres": 64, "stairs": false, "slope": "gentle", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": false, "label": "Sports Hall ramp" },
+    { "id": "e-admin-clinic", "from": "admin", "to": "clinic", "metres": 90, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "South path from Admin to Clinic" },
+    { "id": "e-gate-hostel", "from": "main-gate", "to": "hostel", "metres": 110, "stairs": false, "slope": "gentle", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "West path to Hostel A" },
+    { "id": "e-hostel-garden", "from": "hostel", "to": "garden-path", "metres": 50, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Garden Path from Hostel A" },
+    { "id": "e-garden-union", "from": "garden-path", "to": "union", "metres": 46, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Garden Path to Student Union" },
+    { "id": "e-union-library-stairs", "from": "union", "to": "library", "metres": 40, "stairs": true, "slope": "moderate", "surface": "paved", "ramp": false, "lift": false, "lit": false, "tactile": false, "label": "Dim stair cut from Union to Library" },
+    { "id": "e-union-library-ramp", "from": "union", "to": "library", "metres": 85, "stairs": false, "slope": "gentle", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Lit ramp from Union around to Library" },
+    { "id": "e-garden-admin", "from": "garden-path", "to": "admin", "metres": 62, "stairs": false, "slope": "gentle", "surface": "gravel", "ramp": false, "lift": false, "lit": true, "tactile": false, "label": "Gravel garden link to Admin" },
+    { "id": "e-lecture-sports", "from": "lecture", "to": "sports", "metres": 70, "stairs": true, "slope": "moderate", "surface": "paved", "ramp": false, "lift": false, "lit": true, "tactile": false, "label": "Outdoor stairs from Lecture Theatre to Sports Hall" },
+    { "id": "e-cafeteria-lecture", "from": "cafeteria", "to": "lecture", "metres": 66, "stairs": false, "slope": "flat", "surface": "paved", "ramp": true, "lift": false, "lit": true, "tactile": true, "label": "Level east path to Lecture Theatre" }
+  ],
+  "seedReports": [
+    {
+      "id": "report-lift-science",
+      "edgeId": "e-science-lecture",
+      "nodeId": "science",
+      "kind": "broken-lift",
+      "title": "Science Block lift out of service",
+      "detail": "Practice seed: the lift between Science and the Lecture Theatre is marked out of service.",
+      "status": "open",
+      "createdAt": "2026-12-27T10:00:00.000Z"
+    },
+    {
+      "id": "report-ramp-clinic",
+      "edgeId": "e-cafeteria-clinic",
+      "nodeId": "clinic",
+      "kind": "blocked-ramp",
+      "title": "Clinic ramp partly blocked",
+      "detail": "Practice seed: a skip is parked across half the clinic ramp. The path is still usable with care.",
+      "status": "open",
+      "createdAt": "2026-12-27T11:20:00.000Z"
+    }
+  ]
+}
